@@ -141,3 +141,22 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - **PIVOT** — All posting is manual via browser (`x.com`); OpenCode supplies drafts and tracks results from public metrics. No automated posting.
 - **PASS** — Post #1 published manually by user on x.com (241 chars, playbook draft on ranking weights, no link).
 - **PASS** — Post #2 published manually by user on x.com (216 chars, playbook draft on New-Author Boost + Author Diversity, no link).
+
+### Step 10 — Draft queue, count clarification & WhatsApp reminder
+
+- **Draft 1** (241 chars, ranking weights) → **POSTED** manually on x.com.
+- **Draft 2** (216 chars, New-Author Boost + Author Diversity) → **POSTED** manually on x.com.
+- **Draft 3** (240 chars, Share 2.118 / Retweet 1.0 / Like 0.708 / Not dwelled) → drafted, **not confirmed posted**.
+- **Draft 4** (237 chars, Under the Hood label report) → drafted as the "one more post", **awaiting post confirmation**.
+- **COUNT CLARIFICATION** — Plan is **1 original post/day × 14 days = 14 posts** (2–3 genuine niche replies/day extra). User posted 2 drafts in one session (one was extra); user requested a **reminder** to pace at 1/day and avoid extra/missed posts.
+- **WHATSAPP REMINDER** — User needs the daily draft delivered directly to WhatsApp. No WhatsApp credentials exist locally (`whatsapp-bot` has only `.env.example` with `WHATSAPP_PERMANENT_TOKEN`, `PHONE_NUMBER_ID`; `/home/comrade/.env` has only `GEMINI_API_KEY`). Two free options offered: **A** Meta Cloud API token+Phone ID, **B** `whatsapp-web.js` QR scan (no tokens). Chosen: **B** (free, $0 budget).
+- **NEW SESSION** — Launched separate OpenCode session `ses_whatsapp_reminder` in `/home/comrade/whatsapp-reminder` to build the free WhatsApp daily reminder bot (09:00 local, drafts queue, QR auth, test-send before any message, `.env`/session gitignored). It must NOT post to X.
+- **FAIL → FIX (session launch)** — First `opencode run --session ses_whatsapp_reminder --dir ... --prompt ...` failed with `Unrecognized flag: --dir` / `--prompt`. Fixed by using shell `workdir=/home/comrade/whatsapp-reminder` and passing the prompt as a positional argument.
+- **FAIL (new session execution)** — `ses_whatsapp_reminder` (`build · crux-alpha-free`) exited with: `Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.` Session was created but could not execute. Options: switch model/provider in OpenCode, or build the WhatsApp reminder bot directly in the current session (which still has quota).
+
+### Open issues / next actions
+
+1. Confirm whether Draft 3 was posted (assume not).
+2. Post Draft 4 manually on x.com, say **posted** to log it.
+3. Complete WhatsApp reminder bot in `ses_whatsapp_reminder`, scan QR once, confirm target number, run `test-send`.
+4. Resume 1 post/day for the remaining days; track public metrics + next monthly Under the Hood report.
