@@ -139,3 +139,4 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - **PASS** — Drafted 241-char post from playbook (reply/quote prompt, concrete weight data, no link to avoid `PROMOTES_CLICKS`); user approved.
 - **FAIL** — `x.post_tweet()` returned `402 Payment Required: credits depleted`. Write endpoints are also credit-gated on this X Developer tier — **API posting is unavailable at $0**.
 - **PIVOT** — All posting is manual via browser (`x.com`); OpenCode supplies drafts and tracks results from public metrics. No automated posting.
+- **PASS** — Post #1 published manually by user on x.com (241 chars, playbook draft on ranking weights, no link).
