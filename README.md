@@ -12,7 +12,11 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - [x] 4. Register MCP in `~/.config/opencode/opencode.jsonc` and confirm connected
 - [x] 5. Clone `comradeonboard/x-algorithm` locally
 - [x] 6. Extract scoring weights & filters
-- [ ] 7–12. See `/home/comrade/x-growth-roadmap.md`
+- [ ] 7. Under the Hood labels (free browser UI)
+- [ ] 8. Baseline via X Analytics (free browser UI)
+- [x] 9. Content playbook → `/home/comrade/x-playbook.md`
+- [ ] 10–11. Run & measure
+- [x] 12. X Ads — **dropped ($0 budget)**
 
 ## Files added
 
@@ -95,3 +99,19 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - **PASS** — `x.get_me()` via MCP returned `@comradeweb3` (connection is live and authenticated).
 - **FAIL** — `x.get_my_posts(max_results=30)` returned `402 Payment Required: credits depleted` from X API v2 (`GET /2/users/:id/tweets`). Not an auth or MCP issue; the X Developer account has no remaining read credits on its current tier.
 - **NEXT** — Either add API credits / upgrade tier in the X Developer Portal and retry, or gather baseline from `analytics.x.com` (browser), or proceed to step 9 using the extracted weights.
+
+### Budget constraint & pivot ($0)
+
+- **ISSUE** — Project budget is **$0**. X API v2 read endpoints require paid credits (step 8 blocked with `402 credits depleted`); X Ads (step 12) also requires payment.
+- **CHECKED** — Google/Gemini API cannot access X account data or analytics; it can only write/analyze numbers supplied to it. Not a substitute for X API reads.
+- **DECISION** — Stay $0:
+  - Step 7 → `x.com/i/under_the_hood` (free browser UI)
+  - Step 8 → `analytics.x.com` (free browser UI; numbers supplied manually)
+  - Step 9 → playbook from already-extracted weights (free)
+  - Step 10 → `x.post_tweet` free-tier write endpoint, or manual browser posting
+  - Step 11 → compare via X Analytics
+  - Step 12 (X Ads) → **dropped**
+
+### Step 9 — Content playbook
+
+- **PASS** — Wrote `/home/comrade/x-playbook.md` directly from the extracted `home-mixer/params/param.rs` weights: prioritize replies/quotes (5.0), shares (2.118), reposts (1.0), likes (0.708), dwell/read-through; avoid negative-action triggers and bot-like behavior; 1 strong post/day + 2–3 genuine niche replies; 2-week experiment logging via X Analytics.
