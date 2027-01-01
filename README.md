@@ -12,8 +12,8 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - [x] 4. Register MCP in `~/.config/opencode/opencode.jsonc` and confirm connected
 - [x] 5. Clone `comradeonboard/x-algorithm` locally
 - [x] 6. Extract scoring weights & filters
-- [ ] 7. Under the Hood labels (free browser UI)
-- [ ] 8. Baseline via X Analytics (free browser UI)
+- [x] 7. Under the Hood labels (November 2026 JSON export)
+- [x] 8. Baseline — **blocked at $0** (no X Premium for `analytics.x.com`; X API reads `402 credits depleted`). Under the Hood used as baseline instead.
 - [x] 9. Content playbook → `/home/comrade/x-playbook.md`
 - [ ] 10–11. Run & measure
 - [x] 12. X Ads — **dropped ($0 budget)**
@@ -115,3 +115,21 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 ### Step 9 — Content playbook
 
 - **PASS** — Wrote `/home/comrade/x-playbook.md` directly from the extracted `home-mixer/params/param.rs` weights: prioritize replies/quotes (5.0), shares (2.118), reposts (1.0), likes (0.708), dwell/read-through; avoid negative-action triggers and bot-like behavior; 1 strong post/day + 2–3 genuine niche replies; 2-week experiment logging via X Analytics.
+
+### Step 7 — Under the Hood labels
+
+- **PASS** — Found two identical downloads in `/home/comrade/Downloads`: `x-under-the-hood-november-2026.json` and `x-under-the-hood-november-2026 (1).json` (both 2951 bytes, `cmp` identical).
+- **Report period:** 2026-11-01 → 2026-11-30 UTC, generated 2026-12-07, **1016 posts**.
+- **Account labels: 0** (`totalAccountLabels: 0`) — no account-level suppression.
+- **Post labels: 5 types, 11 posts total (~1.08% of 1016):**
+  - `SPAM_HIGH_RECALL` — 6 posts (0.59%) — hidden from recommendations to non-followers
+  - `SOFT_NSFW` — 2 posts (0.19%) — hidden from non-follower recs for low-activity new accounts
+  - `NSFW_HIGH_PRECISION` — 1 (0.09%) — content warning + hidden from non-follower recs (post `2117513617973080328`)
+  - `NSFW_HIGH_RECALL` — 1 (0.09%) — hidden from non-follower recs (post `2119441874381348950`)
+  - `PROMOTES_CLICKS` — 1 (0.09%) — predicted clicks/dwell ignored in Home ranking (post `2122342112750420237`)
+- **Conclusion:** account is clean; no systemic visibility suppression. Aim to keep label count at or below this ~1% baseline; avoid repetitive/spammy and clickbait-link patterns.
+
+### Step 8 — Baseline metrics (final status at $0)
+
+- **FAIL** — `analytics.x.com` requires **X Premium**, which the account does not have. X API v2 reads are blocked (`402 credits depleted`). No free source of per-post impressions/engagement exists.
+- **DECISION** — Mark baseline as **blocked**, use Under the Hood label counts as the only quantitative baseline, and track step 11 qualitatively (public metrics visible on each post in the browser + label reports).
