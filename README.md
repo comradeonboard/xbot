@@ -133,3 +133,9 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 
 - **FAIL** — `analytics.x.com` requires **X Premium**, which the account does not have. X API v2 reads are blocked (`402 credits depleted`). No free source of per-post impressions/engagement exists.
 - **DECISION** — Mark baseline as **blocked**, use Under the Hood label counts as the only quantitative baseline, and track step 11 qualitatively (public metrics visible on each post in the browser + label reports).
+
+### Step 10 — First playbook post (attempt 1)
+
+- **PASS** — Drafted 241-char post from playbook (reply/quote prompt, concrete weight data, no link to avoid `PROMOTES_CLICKS`); user approved.
+- **FAIL** — `x.post_tweet()` returned `402 Payment Required: credits depleted`. Write endpoints are also credit-gated on this X Developer tier — **API posting is unavailable at $0**.
+- **PIVOT** — All posting is manual via browser (`x.com`); OpenCode supplies drafts and tracks results from public metrics. No automated posting.
