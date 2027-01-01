@@ -10,7 +10,9 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - [x] 2. Verify access with `GET /2/users/me`
 - [x] 3. Build local X MCP server (post, reply, read timeline, post metrics, search)
 - [x] 4. Register MCP in `~/.config/opencode/opencode.jsonc` and confirm connected
-- [ ] 5–12. See `/home/comrade/x-growth-roadmap.md`
+- [x] 5. Clone `comradeonboard/x-algorithm` locally
+- [x] 6. Extract scoring weights & filters
+- [ ] 7–12. See `/home/comrade/x-growth-roadmap.md`
 
 ## Files added
 
@@ -71,3 +73,19 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - Posting requires the X app's **Read and write** permission; user-context OAuth 1.0a tokens were minted after that permission was set.
 - X API free/basic tier rate limits apply to `search_recent` and write endpoints.
 - Do not automate engagement (likes/follows/replies at scale): `x-algorithm`'s `visibility-filtering`, `botmaker`, and `scarecrow` suppress bot-like behavior.
+
+### Step 5 — Clone `x-algorithm`
+
+- **PASS** — `gh repo clone comradeonboard/x-algorithm /home/comrade/x-algorithm -- --depth 1` (33 MB, branch `main`, upstream `xai-org/x-algorithm`).
+
+### Step 6 — Extract scoring weights & filters
+
+- **PASS** — Read `home-mixer/params/param.rs`, `xai-value-model/scoring.rs`, and `README.md` from the clone.
+- **NOTE** — `visibility-filtering/rules/registry.rs` was not found by that exact path; rule files live under `visibility-filtering/` (`evaluate_tweets.rs`, `bin/vf-gate.rs`, `bin/vf-why.rs`, etc.). To be inspected in a later pass.
+- **Key weights** (`Final Score = Σ(weight × P(action))`, weights multiply *predicted probabilities*, NOT raw counts):
+  - Positive: `ReplyWeight = 5.0`, `QuoteWeight = 5.0`, `ShareWeight = 2.118`, `RetweetWeight = 1.0`, `FavoriteWeight = 0.708`, `ClickWeight = 0.274`, `OpenLinkWeight = 0.2`, `DwellWeight = 0.05`
+  - Boost: `BidirectionalFollowReplyWeightBoost = 15.0` (mutual followers' replies weigh far more)
+  - Negative: `ReportWeight = -234.0`, `MuteAuthorWeight = -58.8`, `NotInterestedWeight = -53.07`, `BlockAuthorWeight = -31.2`, `NotDwelledWeight = -0.02`
+- **Adjustments** (from README): Author Diversity decay for multiple posts by same author; Out-of-Network Discount (<1 for non-followed authors, replies and reposts); New-Author Boost for low-impression authors; `VMRanker` reordering.
+- **Filters**: `AgeFilter` (`home-mixer/filters/age_filter.rs`) drops posts older than 48h; `SelfTweetFilter`, `PreviouslySeenPostsFilter`, `MutedKeywordFilter`, `AuthorSocialgraphFilter`, `NewUserMinEngagementFilter`, `VFFilter`, etc.
+- **Strategy implication**: prioritize conversation (replies/quotes), shares/DM shares, and content people read fully; avoid rapid-fire posting and bot-like patterns; build mutual-follow relationships.
