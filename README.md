@@ -89,3 +89,9 @@ Goal: connect OpenCode to the `@comradeonboard` X Developer account and use `com
 - **Adjustments** (from README): Author Diversity decay for multiple posts by same author; Out-of-Network Discount (<1 for non-followed authors, replies and reposts); New-Author Boost for low-impression authors; `VMRanker` reordering.
 - **Filters**: `AgeFilter` (`home-mixer/filters/age_filter.rs`) drops posts older than 48h; `SelfTweetFilter`, `PreviouslySeenPostsFilter`, `MutedKeywordFilter`, `AuthorSocialgraphFilter`, `NewUserMinEngagementFilter`, `VFFilter`, etc.
 - **Strategy implication**: prioritize conversation (replies/quotes), shares/DM shares, and content people read fully; avoid rapid-fire posting and bot-like patterns; build mutual-follow relationships.
+
+### Step 8 — Baseline post metrics (attempt 1)
+
+- **PASS** — `x.get_me()` via MCP returned `@comradeweb3` (connection is live and authenticated).
+- **FAIL** — `x.get_my_posts(max_results=30)` returned `402 Payment Required: credits depleted` from X API v2 (`GET /2/users/:id/tweets`). Not an auth or MCP issue; the X Developer account has no remaining read credits on its current tier.
+- **NEXT** — Either add API credits / upgrade tier in the X Developer Portal and retry, or gather baseline from `analytics.x.com` (browser), or proceed to step 9 using the extracted weights.
